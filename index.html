@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edukasi Underweight - Tema Pink Soft</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #fce4ec; color: #333; } /* Pink soft muda */
+        header { background-color: #f8bbd9; color: #880e4f; padding: 20px; text-align: center; border-bottom: 2px solid #e1bee7; } /* Pink soft gelap */
+        nav { background-color: #f48fb1; padding: 10px; text-align: center; } /* Pink soft sedang */
+        nav a { color: #880e4f; margin: 0 15px; text-decoration: none; font-weight: bold; }
+        nav a:hover { color: #fce4ec; }
+        section { padding: 20px; max-width: 800px; margin: 0 auto; }
+        .interactive { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); margin: 20px 0; border: 2px solid #f8bbd9; } /* Border pink soft */
+        button { background-color: #f8bbd9; color: #880e4f; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px; font-weight: bold; }
+        button:hover { background-color: #f48fb1; } /* Pink soft lebih gelap */
+        #quiz-result, #calc-result { margin-top: 20px; font-weight: bold; color: #f8bbd9; }
+        .animation { text-align: center; margin: 20px 0; }
+        .animation img { width: 200px; height: auto; transition: transform 0.5s; border: 3px solid #f48fb1; border-radius: 10px; }
+        .animation img:hover { transform: scale(1.1); box-shadow: 0 0 15px #f8bbd9; }
+        h2, h3 { color: #f8bbd9; }
+        ul { color: #333; }
+        input { border: 1px solid #f8bbd9; padding: 5px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Edukasi Underweight</h1>
+        <p>Pelajari tentang underweight dan pencegahannya dengan cara interaktif dalam tema pink soft yang menenangkan.</p>
+    </header>
+    <nav>
+        <a href="#info">Informasi</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#calc">Kalkulator Risiko</a>
+        <a href="#anim">Animasi</a>
+    </nav>
+
+    <section id="info">
+        <h2>Apa Itu Underweight?</h2>
+        <p>Underweight adalah kondisi di mana berat badan anak berada di bawah rata-rata untuk usia dan tingginya, sering disebabkan oleh kurangnya asupan nutrisi atau masalah kesehatan.</p>
+        <h3>Penyebab</h3>
+        <ul>
+            <li>Kurangnya asupan kalori dan nutrisi.</li>
+            <li>Penyakit kronis atau infeksi.</li>
+            <li>Masalah pencernaan atau nafsu makan rendah.</li>
+        </ul>
+        <h3>Pencegahan</h3>
+        <ul>
+            <li>ASI eksklusif dan makanan pendamping yang bergizi.</li>
+            <li>Monitoring pertumbuhan rutin.</li>
+            <li>Perawatan kesehatan dan vaksinasi.</li>
+        </ul>
+        <h3>Dampak</h3>
+        <p>Underweight dapat mempengaruhi kekebalan tubuh, perkembangan fisik, dan kognitif anak, serta meningkatkan risiko penyakit.</p>
+    </section>
+
+    <section id="quiz" class="interactive">
+        <h2>Quiz Interaktif</h2>
+        <p>Jawab pertanyaan berikut untuk menguji pengetahuan Anda tentang underweight.</p>
+        <div id="quiz-questions">
+            <p>1. Apa penyebab utama underweight?</p>
+            <input type="radio" name="q1" value="a"> Kurang nutrisi<br>
+            <input type="radio" name="q1" value="b"> Terlalu banyak tidur<br>
+            <input type="radio" name="q1" value="c"> Olahraga berlebihan<br>
+            <p>2. Pencegahan underweight meliputi?</p>
+            <input type="radio" name="q2" value="a"> Makanan bergizi<br>
+            <input type="radio" name="q2" value="b"> Minum minuman manis<br>
+            <input type="radio" name="q2" value="c"> Hindari ASI<br>
+        </div>
+        <button onclick="checkQuiz()">Periksa Jawaban</button>
+        <div id="quiz-result"></div>
+    </section>
+
+    <section id="calc" class="interactive">
+        <h2>Kalkulator Risiko Underweight</h2>
+        <p>Masukkan data anak untuk menilai risiko underweight (sederhana, bukan diagnosis medis).</p>
+        <label>Usia anak (bulan): <input type="number" id="age" min="0"></label><br>
+        <label>Tinggi badan (cm): <input type="number" id="height" min="0"></label><br>
+        <label>Berat badan (kg): <input type="number" id="weight" min="0"></label><br>
+        <button onclick="calculateRisk()">Hitung Risiko</button>
+        <div id="calc-result"></div>
+    </section>
+
+    <section id="anim" class="animation">
+        <h2>Animasi Pertumbuhan</h2>
+        <p>Klik gambar untuk melihat perbandingan pertumbuhan anak sehat vs. underweight.</p>
+        <img src="https://via.placeholder.com/200x150/fce4ec/880e4f?text=Anak+Sehat" alt="Anak Sehat" onclick="alert('Anak sehat memiliki berat badan ideal dengan nutrisi baik!')">
+        <img src="https://via.placeholder.com/200x150/f8bbd9/880e4f?text=Anak+Underweight" alt="Anak Underweight" onclick="alert('Anak underweight memiliki berat badan kurang akibat kurang nutrisi.')">
+    </section>
+
+    <script>
+        function checkQuiz() {
+            let score = 0;
+            if (document.querySelector('input[name="q1"]:checked')?.value === 'a') score++;
+            if (document.querySelector('input[name="q2"]:checked')?.value === 'a') score++;
+            document.getElementById('quiz-result').innerText = `Skor Anda: ${score}/2. ${score === 2 ? 'Bagus!' : 'Pelajari lebih lanjut.'}`;
+        }
+
+        function calculateRisk() {
+            const age = parseInt(document.getElementById('age').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            if (!age || !height || !weight) {
+                document.getElementById('calc-result').innerText = 'Masukkan semua data.';
+                return;
+            }
+            // Sederhana: Risiko tinggi jika berat < rata-rata (contoh kasar berdasarkan BMI)
+            const bmi = weight / ((height / 100) ** 2);
+            const risk = bmi < 18.5 ? 'Risiko Tinggi' : 'Risiko Rendah';
+            document.getElementById('calc-result').innerText = `Risiko Underweight: ${risk}. Konsultasikan dokter untuk diagnosis akurat.`;
+        }
+    </script>
+</body>
+</html>
